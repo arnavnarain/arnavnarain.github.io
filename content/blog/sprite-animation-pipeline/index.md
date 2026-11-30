@@ -10,7 +10,7 @@ summary: "One of my side projects is a tennis game: a retro-inspired, pixelated 
 
 AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, I've been experimenting with how it holds up for making games.
 
-I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. I've been using it to push the boundaries and see how far AI can go, especially when it comes to drawing art with tools like [PixelLab](https://www.pixellab.ai/).
+I'm currently working on many different things (a lot of which won't see the light of day). One of them is a tennis game: a retro-inspired, pixelated game. I've been using it to push the boundaries and see how far AI can go, especially when it comes to drawing art with tools like [PixelLab](https://www.pixellab.ai/).
 
 One issue we ran into while using AI exclusively to generate the sprites was that, out of the box, PixelLab doesn't know what's in front of what. It will draw things that shouldn't be visible in a particular frame. For example, when we tried to draw a forehand animation, PixelLab kept drawing the arm even when it was behind the player's back. It has no concept of things that should vanish when they're layered behind one another.
 
