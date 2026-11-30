@@ -9,11 +9,11 @@ summary: "One of my side projects is a tennis game: a retro-inspired, pixelated 
 
 {{< figure src="pipeline-serve.png" alt="One frame of the serve at each stage: a motion-capture mannequin, the video model's version of our character, the 64px palette sprite, the sprite with the racket placed, and the sprite recoloured" caption="One moment of the serve through every stage: motion capture, video model, pixel sprite, racket, recolour." >}}
 
-AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, I've been experimenting with how it holds up for making games: not at a studio, just me, at home.
+AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, I've been experimenting with how it holds up for making games.
 
 I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. It's let me push the boundaries to see how far AI can go, and AI is particularly good at drawing sprites, with tools like PixelLab.
 
-One issue we ran into while using AI exclusively to generate the sprites was that AI has no concept of depth. It will draw things that shouldn't be visible in a particular frame. For example, when we tried to draw a forehand animation, PixelLab kept drawing the arm even when it was behind the player's back. It has no concept of things that should vanish when they're layered behind one another.
+One issue we ran into while using AI exclusively to generate the sprites was that, out of the box, PixelLab doesn't know what's in front of what. It will draw things that shouldn't be visible in a particular frame. For example, when we tried to draw a forehand animation, PixelLab kept drawing the arm even when it was behind the player's back. It has no concept of things that should vanish when they're layered behind one another.
 
 {{< figure src="arm-on-top.png" alt="Three attempts at a forehand seen from behind, where the swinging arm is drawn across the player's back in most frames" caption="Three attempts at a forehand from behind. The swinging arm keeps getting drawn on top of the body." >}}
 
