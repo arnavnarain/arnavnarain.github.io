@@ -12,7 +12,7 @@ minify:
 params:
   env: production
   title: Arnav Narain
-  description: Arnav Narain — software engineer at Google (YouTube)
+  description: Arnav Narain — software engineer at Google
   author: Arnav Narain
   defaultTheme: auto
   mainSections: ["blog", "papers"]
@@ -23,7 +23,7 @@ params:
   homeInfoParams:
     Title: "Hi, I'm Arnav"
     Content: |
-      I'm a software engineer at Google (YouTube).
+      I'm a software engineer at Google.
 
       Previously, I spent a year and a half at Amazon Robotics building simulation platforms
       to test and evaluate reinforcement learning and ML models at scale. I built in Unity 3D
