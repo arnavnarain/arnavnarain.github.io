@@ -11,7 +11,7 @@ summary: "One of my side projects is a tennis game: a retro-inspired, pixelated 
 
 AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, I've been experimenting with how it holds up for making games.
 
-I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. It's let me push the boundaries to see how far AI can go, and AI is particularly good at drawing sprites, with tools like PixelLab.
+I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. It's let me push the boundaries to see how far AI can go, and AI is particularly good at drawing sprites, with tools like [PixelLab](https://www.pixellab.ai/).
 
 One issue we ran into while using AI exclusively to generate the sprites was that, out of the box, PixelLab doesn't know what's in front of what. It will draw things that shouldn't be visible in a particular frame. For example, when we tried to draw a forehand animation, PixelLab kept drawing the arm even when it was behind the player's back. It has no concept of things that should vanish when they're layered behind one another.
 
@@ -25,7 +25,7 @@ The problem with using AI for advanced animations is that you really have no con
 
 So we came up with our own approach: instead of describing the motion to the model, give it the motion itself. It ended up being a good mix of human and AI input, which is a cool area of the frontier: AI isn't 100% there yet, and the models can't one-shot this.
 
-First, the motion capture. I downloaded a motion capture set that records various shots, like a forehand, a backhand, a side-to-side run, and some lower take-back groundstrokes. Then we rendered them in Godot and filmed them from two cameras.
+First, the motion capture. I purchased a motion capture set that recorded various shots, like a forehand, a backhand, a side-to-side run, and some lower take-back groundstrokes. Then we rendered them in Godot and filmed them from two cameras.
 
 {{< figure src="mocap-both-views.png" alt="Grid of mannequin frames for forehand, backhand and serve, each filmed from behind and from the front" caption="The same motion-capture take filmed from behind and in front: forehand, backhand, serve." >}}
 
@@ -35,11 +35,13 @@ This gave us a reference video, which we used as a template to apply to our char
 
 Then we just needed a simple Python script. It sampled the videos onto the exact 64-pixel grid of the original sprite, snapped every pixel back to the character's palette, and kept hard alpha.
 
-Finally, there was one last layer: the racket. AI couldn't easily work out how the racket should sit in each frame of the animation. So AI built a small browser tool called the Racket Placer. It let me go through the animation and place the racket in a particular orientation, choosing from three perspectives: face-on, angled, or edge-on. That let me use my own human intuition to fill in the gaps AI couldn't, and that completed the animations.
+Finally, there was one last layer: the racket. AI couldn't easily work out how the racket should sit in each frame of the animation. And we needed the racket to be interchangeable, so players can unlock different racket sprites and see them on whatever character they're using.
+
+So I had AI build a small browser tool called the Racket Placer. It let me go through the animation and place the racket in a particular orientation, choosing from three perspectives: face-on, angled, or edge-on. That let me use my own human intuition to fill in the gaps AI couldn't, and that completed the animations.
 
 {{< figure src="racket-placer.jpg" alt="The racket placer tool in a browser, showing a serve frame with a racket being positioned above the player's head, a row of animation tabs, and frame thumbnails" caption="The Racket Placer: per-frame racket placement in the browser." >}}
 
-From there, a shader swaps colours at runtime (skin, hair, kit, and racket), so one set of frames covers every look, and no AI runs in the game itself.
+In game, a shader swaps the colours on the sprite (skin, hair, kit, and racket), and we can swap in a completely different racket design, because every design reuses the grip points and angles we set in the Racket Placer. One set of frames covers every look, and no AI runs in the game itself.
 
 {{< figure src="recolour-four-looks.png" alt="Four players in the ready stance with different skin, hair, shirt, shorts and racket colours" caption="One set of frames, four looks, recoloured at runtime." >}}
 
