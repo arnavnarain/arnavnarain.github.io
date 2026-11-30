@@ -11,7 +11,7 @@ summary: "One of my side projects is a tennis game: a retro-inspired, pixelated 
 
 AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, I've been experimenting with how it holds up for making games.
 
-I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. It's let me push the boundaries to see how far AI can go, and AI is particularly good at drawing sprites, with tools like [PixelLab](https://www.pixellab.ai/).
+I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. I've been using it to push the boundaries and see how far AI can go, especially when it comes to drawing art with tools like [PixelLab](https://www.pixellab.ai/).
 
 One issue we ran into while using AI exclusively to generate the sprites was that, out of the box, PixelLab doesn't know what's in front of what. It will draw things that shouldn't be visible in a particular frame. For example, when we tried to draw a forehand animation, PixelLab kept drawing the arm even when it was behind the player's back. It has no concept of things that should vanish when they're layered behind one another.
 
@@ -42,6 +42,8 @@ So I had AI build a small browser tool called the Racket Placer. It let me go th
 {{< figure src="racket-placer.jpg" alt="The racket placer tool in a browser, showing a serve frame with a racket being positioned above the player's head, a row of animation tabs, and frame thumbnails" caption="The Racket Placer: per-frame racket placement in the browser." >}}
 
 In game, a shader swaps the colours on the sprite (skin, hair, kit, and racket), and we can swap in a completely different racket design, because every design reuses the grip points and angles we set in the Racket Placer. One set of frames covers every look, and no AI runs in the game itself.
+
+We can also add new body types and reuse the same animations. A new body only needs the video step re-run (about 21 cents per clip), with the same motion capture, filming, and racket placements, so every animation moves exactly the same regardless of body type.
 
 {{< figure src="recolour-four-looks.png" alt="Four players in the ready stance with different skin, hair, shirt, shorts and racket colours" caption="One set of frames, four looks, recoloured at runtime." >}}
 
