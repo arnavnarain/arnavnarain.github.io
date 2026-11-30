@@ -23,7 +23,7 @@ PixelLab does have an optional per-joint depth (0 to 255, where 128 is the body'
 
 The problem with using AI for advanced animations is that you really have no control over what it generates. You can add more specifications to the prompt, but often that just pollutes it, and the AI drops some of the parameters you give it.
 
-So we came up with our own approach: instead of describing the motion to the model, give it the motion itself. It ended up being a good mix of human and AI input, which is a cool area of the frontier: AI isn't 100% there yet, and the models can't one-shot this.
+I looked around, and while each piece exists on its own, I couldn't find anyone combining them quite like this. So we put together our own pipeline: motion capture for the movement, a video model to put our character into it, a script to snap it back to pixel art, and a hand-placed racket on top. It ended up being a good mix of human and AI input, which is a cool area of the frontier: AI isn't 100% there yet, and the models can't one-shot this.
 
 First, the motion capture. I purchased a motion capture set that recorded various shots, like a forehand, a backhand, a side-to-side run, and some lower take-back groundstrokes. Then we rendered them in Godot and filmed them from two cameras.
 
