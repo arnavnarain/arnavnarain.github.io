@@ -37,4 +37,8 @@ From there, a shader swaps colours at runtime (skin, hair, kit, and racket), so 
 
 {{< figure src="recolour-four-looks.png" alt="Four players in the ready stance with different skin, hair, shirt, shorts and racket colours" caption="One set of frames, four looks, recoloured at runtime." >}}
 
+Later, I found out PixelLab's skeleton animation does accept a depth value for each joint. So I took the backhand's joints from the same motion capture, projected them through the near-player camera, and gave PixelLab each joint's position and depth. That fixed most of the occlusion: the arms now pass in front of the body and are hidden correctly. But it still wasn't what we needed. The frames came out softer and simpler than ours, the head turned to show the face mid-swing, the figure was drawn bigger than our sprite, and the far player would need its own separate generation. Even with depth, I was steering the model with a skeleton rather than handing it the motion itself.
+
+{{< figure src="pixellab-depth-vs-shipped.png" alt="Three rows of an eight-frame backhand from behind: the shipped mocap-and-video-model version, PixelLab with per-joint depth, and PixelLab without depth" caption="Top: the shipped backhand (motion capture + video model). Middle: PixelLab re-run with per-joint depth from the motion capture; the arms are now correctly in front of the body, but the head turns and the frames are softer. Bottom: the earlier no-depth attempt, with the arm drawn over the back." >}}
+
 {{< figure src="final-in-game.png" alt="Both players on court going through ready, forehand, backhand, serve and four run directions" caption="Final: both players through ready, strokes and runs." >}}
