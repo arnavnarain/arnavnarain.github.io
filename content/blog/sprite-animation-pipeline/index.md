@@ -9,7 +9,7 @@ summary: "One of my side projects is a tennis game: a retro-inspired, pixelated 
 
 {{< figure src="pipeline-serve.png" alt="One frame of the serve at each stage: a motion-capture mannequin, the video model's version of our character, the 64px palette sprite, the sprite with the racket placed, and the sprite recoloured" caption="One moment of the serve through every stage: motion capture, video model, pixel sprite, racket, recolour." >}}
 
-AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, through one of my side projects, I've been seeing where it meets the game industry.
+AI today is very good at writing code, designing systems, and working in the traditional SWE world. Recently, I've been experimenting with how it holds up for making games: not at a studio, just me, at home.
 
 I'm working on many things, a lot of which won't see the light of day. One of them is a tennis game: a retro-inspired, pixelated game. It's let me push the boundaries to see how far AI can go, and AI is particularly good at drawing sprites, with tools like PixelLab.
 
@@ -17,13 +17,15 @@ One issue we ran into while using AI exclusively to generate the sprites was tha
 
 {{< figure src="arm-on-top.png" alt="Three attempts at a forehand seen from behind, where the swinging arm is drawn across the player's back in most frames" caption="Three attempts at a forehand from behind. The swinging arm keeps getting drawn on top of the body." >}}
 
-**[PLACEHOLDER: trying PixelLab's per-joint depth, and why it still wasn't enough]**
+PixelLab does have an optional per-joint depth (0 to 255, where 128 is the body's center and higher is nearer the camera). We tried reading the backhand's joints from a motion capture take (more on that below), projecting them through the near-player camera, and sending PixelLab each joint's x/y position, a depth based on its distance in front of or behind the hips, and a draw order sorted by depth. The arm now passed in front of the body correctly, but it introduced new problems: the frames were softer and simpler than ours, and the head turned to show the face in profile mid-swing.
 
 {{< figure src="pixellab-depth-vs-shipped.png" alt="Three rows of an eight-frame backhand from behind: the shipped mocap-and-video-model version, PixelLab with per-joint depth, and PixelLab without depth" caption="Top: the shipped backhand (motion capture + video model). Middle: PixelLab re-run with per-joint depth from the motion capture; the arms are now correctly in front of the body, but the head turns and the frames are softer. Bottom: the earlier no-depth attempt, with the arm drawn over the back." >}}
 
-This pushed us to come up with our own approach to making sprite animations. It ended up being a good mix of human and AI input, which is a cool area of the frontier: AI isn't 100% there yet, and the models can't one-shot this.
+The problem with using AI for advanced animations is that you really have no control over what it generates. You can add more specifications to the prompt, but often that just pollutes it, and the AI drops some of the parameters you give it.
 
-First, we took motion capture data. I downloaded a motion capture set that records various shots, like a forehand, a backhand, a side-to-side run, and some lower take-back groundstrokes. Then we rendered them in Godot and filmed them from two cameras.
+So we came up with our own approach: instead of describing the motion to the model, give it the motion itself. It ended up being a good mix of human and AI input, which is a cool area of the frontier: AI isn't 100% there yet, and the models can't one-shot this.
+
+First, the motion capture. I downloaded a motion capture set that records various shots, like a forehand, a backhand, a side-to-side run, and some lower take-back groundstrokes. Then we rendered them in Godot and filmed them from two cameras.
 
 {{< figure src="mocap-both-views.png" alt="Grid of mannequin frames for forehand, backhand and serve, each filmed from behind and from the front" caption="The same motion-capture take filmed from behind and in front: forehand, backhand, serve." >}}
 
