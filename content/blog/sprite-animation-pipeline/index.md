@@ -1,8 +1,7 @@
 ---
 title: "Mocap In, Pixel Art Out"
 date: 2026-11-29
-# Keep as a draft until the stroke motion capture is replaced (licence).
-draft: true
+draft: false
 tags: ["game dev", "pixel art", "animation", "motion capture", "godot"]
 summary: "One of my side projects is a tennis game: a retro-inspired, pixelated game. It's let me push the boundaries to see how far AI can go."
 ---
