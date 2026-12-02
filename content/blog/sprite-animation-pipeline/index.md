@@ -26,7 +26,7 @@ So we put together our own pipeline: motion capture for the movement, a video mo
 
 First, the motion capture. I purchased a motion capture set that recorded various shots, like a forehand, a backhand, a side-to-side run, and some lower take-back groundstrokes. Then we rendered them in Godot and filmed them from two cameras.
 
-{{< figure src="mocap-both-views.png" alt="Grid of mannequin frames for forehand, backhand and serve, each filmed from behind and from the front" caption="The same motion-capture take filmed from behind and in front: forehand, backhand, serve." >}}
+{{< figure src="mocap-both-views.png" alt="Grid of mannequin frames for forehand, backhand and serve, each filmed from behind and from the front" caption="The same motion-capture take filmed from behind and in front: forehand, backhand, serve. Ignore the misplaced rackets, they only exist in motion capture." >}}
 
 This gave us a reference video, which we used as a template to apply to our characters. Using Kling 2.6 motion control, we took the rendered clips plus our character's starting image and produced a video of our character doing that motion. The cost was about 21 cents for a 3-second clip.
 
@@ -46,4 +46,4 @@ We can also add new body types and reuse the same animations. A new body only ne
 
 {{< figure src="recolour-four-looks.png" alt="Four players in the ready stance with different skin, hair, shirt, shorts and racket colours" caption="One set of frames, four looks, recoloured at runtime." >}}
 
-{{< figure src="final-in-game.png" alt="Both players on court going through ready, forehand, backhand, serve and four run directions" caption="Final: both players through ready, strokes and runs." >}}
+{{< figure src="final-in-game.png" alt="Both players on court going through ready, forehand, backhand, serve and four run directions" caption="Final: both players through ready, strokes and runs. Don't mind the wonky eyes, we fixed those after :)" >}}
