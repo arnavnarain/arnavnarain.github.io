@@ -46,4 +46,4 @@ We can also add new body types and reuse the same animations. A new body only ne
 
 {{< figure src="recolour-four-looks.png" alt="Four players in the ready stance with different skin, hair, shirt, shorts and racket colours" caption="One set of frames, four looks, recoloured at runtime." >}}
 
-{{< figure src="final-in-game.png" alt="Both players on court going through ready, forehand, backhand, serve and four run directions" caption="Final: both players through ready, strokes and runs. Don't mind the wonky eyes, we fixed those after 🙂" >}}
+{{< figure src="final-in-game.png" alt="Both players on court going through ready, forehand, backhand, serve and four run directions" caption="Final: both players through ready, strokes and runs. Don't mind the wonky eyes, we fixed those after :)" >}}
