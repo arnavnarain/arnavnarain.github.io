@@ -1,5 +1,5 @@
 ---
-title: "Force Dreaming on a $500 Arm"
+title: "Force Dreaming on an SO-101 Arm"
 date: 2026-12-09
 draft: false
 # Unlisted work in progress: the page builds and its URL works, but it is left
@@ -29,11 +29,11 @@ With that, I trained an ACT (Action Chunking Transformer) policy, which predicts
 
 I simulated this experiment at scale in MuJoCo to determine if it was worth trying in the real world.
 
-*\[Image: the sim scene, with the SO-101 on a table and the cup in front of it\]*
+{{< figure src="sim-scene.png" alt="The SO-101 in MuJoCo with the crushable cup and the target tray" caption="The sim scene: the SO-101 (MuJoCo Menagerie model), the crushable cup, and the target tray for the stretch goal." >}}
 
 Getting a MuJoCo model of the SO-101 was easy: MuJoCo Menagerie has an open-source one. The cup was the hard part. Unlike a rigid object, a crushable cup should be springy: squeeze it a little and it springs back, squeeze it too hard and it crushes. So I built one from 16 spring-loaded wall pads, and for each episode randomised the cup's width, stiffness and crush force.
 
-*\[Image: close-up of the crushable cup and its spring-loaded pads, one held gently and one crushed\]*
+{{< figure src="cup-held-vs-crushed.png" alt="The cup held gently (left) and crushed (right)" caption="Left: the cup held gently. Right: the same grasp squeezed past its crush force; the sim turns a crushed cup red." >}}
 
 For the force signal, I used the gripper servo's actuator force, the closest sim match to the real servo's load reading. I also added two perfect touch sensors on the jaw pads that track the true squeeze exactly. The real arm has nothing like them, but they make a useful comparison.
 
@@ -41,7 +41,7 @@ For the force signal, I used the gripper servo's actuator force, the closest sim
 
 To get training data, I used the standard approach of **behavior cloning from a scripted expert**: a hand-written controller performs the task in sim, and the policy learns to imitate its demonstrations. The expert uses inverse kinematics to reach the cup, then closes the gripper until the servo load rises by a set amount (about a 1–1.4 N squeeze). It grabbed the cup without crushing it 91% of the time. I kept 342 successful demos as the dataset and trained on 200 of them.
 
-*\[GIF: the scripted expert reaching for and grasping a cup\]*
+{{< figure src="scripted-expert.gif" alt="The scripted expert reaching for and grasping the cup" caption="The scripted expert grasping a cup, one of the demos the policy learns from." >}}
 
 ### The policy
 
