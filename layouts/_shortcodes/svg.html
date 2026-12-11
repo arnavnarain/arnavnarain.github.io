@@ -1,0 +1,11 @@
+{{- /* Inlines an SVG from the page bundle so it can use the theme's colours: {{< svg src="chart.svg" caption="…" >}} */ -}}
+{{- with .Page.Resources.Get (.Get "src") }}
+<figure>
+    {{ .Content | safeHTML }}
+    {{- with $.Get "caption" }}
+    <figcaption>{{ . }}</figcaption>
+    {{- end }}
+</figure>
+{{- else }}
+{{- errorf "svg shortcode: %q not found in %s" (.Get "src") .Page.File.Path }}
+{{- end }}

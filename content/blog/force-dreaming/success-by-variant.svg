@@ -1,0 +1,25 @@
+<svg class="chart" viewBox="0 0 760 350" role="img" aria-label="Every force variant scored below the baseline's worst seed (61%)" font-size="12" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:inherit">
+<text x="20" y="28" font-size="16" fill="var(--primary)">Every force variant scored below the baseline's worst seed</text>
+<text x="20" y="50" fill="var(--secondary)">Success rate on the same 100 episodes; 4 of 6 variants fall below the baseline seed range</text>
+<rect x="530.6" y="90" width="55.2" height="244" fill="var(--secondary)" fill-opacity="0.15"><title>Baseline A across 3 training seeds: 61% to 73%</title></rect>
+<text x="585.8" y="82" text-anchor="end" fill="var(--secondary)">baseline A, 3 seeds: 61–73%</text>
+<text x="240" y="116" text-anchor="end" fill="var(--primary)">A, baseline (mean of 3 seeds)</text>
+<rect x="250" y="104" width="308.2" height="18" rx="3" fill="var(--secondary)" fill-opacity="0.55"><title>A, baseline (mean of 3 seeds): 67% success</title></rect>
+<text x="564.2" y="117" fill="var(--primary)">67%</text>
+<text x="240" y="156" text-anchor="end" fill="var(--primary)">B, load as input</text>
+<rect x="250" y="144" width="308.2" height="18" rx="3" fill="var(--secondary)" fill-opacity="0.55"><title>B, load as input: 67% success</title></rect>
+<text x="564.2" y="157" fill="var(--primary)">67%</text>
+<text x="240" y="196" text-anchor="end" fill="var(--primary)">T, perfect touch as input</text>
+<rect x="250" y="184" width="225.4" height="18" rx="3" fill="#d9620f"><title>T, perfect touch as input: 49% success</title></rect>
+<text x="481.4" y="197" fill="var(--primary)">49%</text>
+<text x="240" y="236" text-anchor="end" fill="var(--primary)">C-squeeze, predicts true force</text>
+<rect x="250" y="224" width="216.2" height="18" rx="3" fill="#d9620f"><title>C-squeeze, predicts true force: 47% success</title></rect>
+<text x="472.2" y="237" fill="var(--primary)">47%</text>
+<text x="240" y="276" text-anchor="end" fill="var(--primary)">C, predicts load</text>
+<rect x="250" y="264" width="179.4" height="18" rx="3" fill="#d9620f"><title>C, predicts load: 39% success</title></rect>
+<text x="435.4" y="277" fill="var(--primary)">39%</text>
+<text x="240" y="316" text-anchor="end" fill="var(--primary)">D-squeeze, predicts true force only</text>
+<rect x="250" y="304" width="170.2" height="18" rx="3" fill="#d9620f"><title>D-squeeze, predicts true force only: 37% success</title></rect>
+<text x="426.2" y="317" fill="var(--primary)">37%</text>
+<line x1="250" x2="250" y1="90" y2="334" stroke="var(--secondary)"/>
+</svg>
