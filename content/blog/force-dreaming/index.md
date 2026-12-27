@@ -70,7 +70,7 @@ This left me with two possibilities:
 - **A: the model doesn’t know how to use touch.** I don’t think this is the case, because when I swapped in the wrong touch reading, its gripper movements changed. So it’s definitely using touch.
 - **B: the model doesn’t need touch.** I wrote a simple scripted gripper that knew the cup’s width, felt nothing, and just closed a bit past it. It worked 98.5% of the time, compared to 98% for one that used touch. So the task can probably be done without feeling anything.
 
-I think the reason is that the task was just too easy with a camera. When I was setting up the simulation, I focused a lot on making the cup tricky, but I think that was fundamentally flawed. The robot can see how wide the cup is, and it can see how much the cup is being squeezed. From that alone, it can learn roughly the right amount to grab it. It doesn’t need touch.
+I think the reason is that the task was just too easy with a camera. When I was setting up the simulation, I focused a lot on making the cup tricky, but I think there was a fundamental flaw that I missed. The robot can see how wide the cup is, and it can see how much the cup is being squeezed. From that alone, it can learn roughly the right amount to grab it. It doesn’t need touch.
 
 The policies still failed around 40% of the time, mostly due to aim. More than half of the failures were the gripper missing the cup by over a centimeter, and touch can’t fix that.
 
