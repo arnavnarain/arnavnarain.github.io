@@ -70,8 +70,6 @@ This left me with two possibilities:
 - **A: the model doesn’t know how to use touch.** I don’t think this is the case, because when I swapped in the wrong touch reading, its gripper movements changed. So it’s definitely using touch.
 - **B: the model doesn’t need touch.** I wrote a simple scripted gripper that knew the cup’s width, felt nothing, and just closed a bit past it. It worked 98.5% of the time, compared to 98% for one that used touch. So the task can probably be done without feeling anything.
 
-I think the reason is that the task was just too easy with a camera. When I was setting up the simulation, I focused a lot on making the cup tricky, but I think there was a fundamental flaw that I missed. The robot can see how wide the cup is, and it can see how much the cup is being squeezed. From that alone, it can learn roughly the right amount to grab it. It doesn’t need touch.
-
 The policies still failed around 40% of the time, mostly due to aim. More than half of the failures were the gripper missing the cup by over a centimeter, and touch can’t fix that.
 
 With so little for touch to do, I didn’t rerun force dreaming on the new demos.
@@ -80,6 +78,10 @@ With so little for touch to do, I didn’t rerun force dreaming on the new demos
 
 The original paper had a robot doing things like fitting a block into a slot with 3.5 mm of clearance, and it had over 1,000 noisy touch readings per hand. That’s incredibly complicated data to give a robot, especially one trained by imitation learning. The robot can end up ignoring it, because it’s such complex, rich information that the neural net can’t immediately connect it to the state it’s in. So predicting touch gave their model a reason to actually learn what those readings meant.
 
-In my case, I think the task was doomed from the beginning. Because I eventually wanted to try this in the real world, it had to be something I could do on a budget of a few hundred dollars. Picking up a cup was simple enough, and because I was using the servo’s torque as the touch reading, touch was only ever going to be one simple number. The camera already showed the robot most of what it needed, and one number doesn’t take much to figure out. So dreaming was just overkill. Instead of helping, it gave the model a second job, which I think just added noise to the main one: learning the actions.
+In my case, I think the task was doomed from the beginning. Because I eventually wanted to try this in the real world, it had to be something I could do on a budget of a few hundred dollars. Picking up a cup was simple enough, and because I was using the servo’s torque as the touch reading, touch was only ever going to be one simple number, which doesn’t take much to figure out.
+
+The task was also just too easy with a camera. When I was setting up the simulation, I focused a lot on making the cup tricky, but I think there was a fundamental flaw that I missed. The robot can see how wide the cup is, and it can see how much the cup is being squeezed. From that alone, it can learn roughly the right amount to grab it.
+
+So dreaming was just overkill. Instead of helping, it gave the model a second job, which I think just added noise to the main one: learning the actions.
 
 In hindsight, I’d probably start with the scripted gripper. It took no training at all, and it would have told me the cup didn’t need touch before I trained a single policy.
