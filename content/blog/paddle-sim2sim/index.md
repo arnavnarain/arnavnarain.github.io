@@ -7,6 +7,8 @@ tags: ["reinforcement learning", "simulation", "isaac lab", "mujoco", "sim2sim"]
 summary: "Training a PPO policy to bounce a ball in Isaac Lab, then swapping the physics engine underneath it."
 ---
 
+{{< demo "paddles" "Try it live" >}}
+
 ## Motivation / Background
 
 I spent the last 1.5 years at Amazon Robotics on the team responsible for robotic simulation. As an SDE, I worked across the Omniverse stack, USD, and building simulated environments in software like Unity. Naturally when working in “Big Tech”, I worked on specific, small parts of the pipeline.

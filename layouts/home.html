@@ -1,6 +1,6 @@
 {{- define "main" }}
 {{- $blog := site.GetPage "/blog" }}
-<section class="hero" data-src="{{ "home/" | relURL }}">
+<section id="cup" class="hero" data-src="{{ "home/" | relURL }}">
   <div class="stage"></div>
   <div class="hero-text">
     <h1>I build robot simulations and find out where they break.</h1>
@@ -23,7 +23,7 @@
   <section id="work">
     <h2>Projects</h2>
 
-    <article class="piece demo paddles" data-src="{{ "home/" | relURL }}">
+    <article id="paddles" class="piece demo paddles" data-src="{{ "home/" | relURL }}">
       <div class="stage"></div>
       <div class="words">
         <h3><a href="{{ "blog/paddle-sim2sim/" | relURL }}">Same task, different physics engine</a></h3>

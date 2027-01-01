@@ -6,6 +6,8 @@ tags: ["robotics", "so-101", "imitation learning", "simulation", "mujoco", "lero
 summary: "I tried to teach a robot arm to pick up a plastic cup without crushing it by having it predict force. It turned out the cup didn't need touch at all."
 ---
 
+{{< demo "cup" "Watch the arm pick up the cup in 3D" >}}
+
 ## Preamble
 
 I was at a talk recently given by Yaru Niu, who presented a problem with how robot policies handle touch. Most policies are trained mainly on camera images, and images don’t carry force readings. So even if you give the model touch data, say from a tactile sensor, it tends to mostly ignore it or treat it as noise.

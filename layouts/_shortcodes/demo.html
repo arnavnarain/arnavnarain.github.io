@@ -1,0 +1,2 @@
+{{- /* Link from a post to its demo on the homepage: {{< demo "paddles" "Try it live" >}} */ -}}
+<p><a class="demo-link" href="{{ printf "#%s" (.Get 0) | printf "%s%s" site.Home.Permalink }}">{{ .Get 1 }}</a></p>
