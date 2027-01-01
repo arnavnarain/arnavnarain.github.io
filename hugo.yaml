@@ -12,25 +12,14 @@ minify:
 params:
   env: production
   title: Arnav Narain
-  description: Arnav Narain — software engineer at Google
+  description: Robot simulation work by Arnav Narain. Isaac Sim, MuJoCo, OpenUSD, and policies that break when the physics changes.
   author: Arnav Narain
+  images: [home/preview.jpg]
   defaultTheme: auto
   mainSections: ["blog", "papers"]
   ShowReadingTime: true
   ShowCodeCopyButtons: true
   ShowPostNavLinks: true
-
-  homeInfoParams:
-    Title: "Hi, I'm Arnav"
-    Content: |
-      I'm a software engineer at Google.
-
-      Previously, I spent a year and a half at Amazon Robotics building simulation platforms
-      to test and evaluate reinforcement learning and ML models at scale. I built in Unity 3D
-      and NVIDIA Isaac Sim.
-
-      You may find me writing about LLMs (building them from the ground up), simulation, and
-      reinforcement learning.
 
   socialIcons:
     - name: linkedin
@@ -40,11 +29,11 @@ params:
 
 menu:
   main:
+    - identifier: work
+      name: Work
+      url: /#work
+      weight: 5
     - identifier: blog
       name: Blog
       url: /blog/
       weight: 10
-    - identifier: papers
-      name: Papers
-      url: /papers/
-      weight: 20

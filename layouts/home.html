@@ -1,0 +1,146 @@
+{{- define "main" }}
+{{- $blog := site.GetPage "/blog" }}
+<section class="hero" data-src="{{ "home/" | relURL }}">
+  <div class="stage"></div>
+  <div class="hero-text">
+    <h1>I build robot simulations and find out where they break.</h1>
+    <p class="intro">I spent a year and a half on simulation at Amazon Robotics. I'm now a software engineer at Google.</p>
+
+    <div class="panel">
+      <h2>What I've been working on</h2>
+      <p>Getting this arm to pick up a cup without crushing it. I built the cup in MuJoCo with 16 springs in its wall, so it
+        gives when you grip it and counts as crushed if you grip too hard.</p>
+      <p class="status">Grip <output class="grip">0.0</output> N. This cup crushes at <output class="limit">4.8</output> N.</p>
+      <p class="controls"><button type="button" class="play">Pause</button>
+        <button type="button" class="next">Next cup</button>
+        <a href="{{ "blog/force-dreaming/" | relURL }}">Read how it went</a></p>
+    </div>
+  </div>
+  <p class="hero-note live">Recorded in MuJoCo, with a script driving the arm. Drag to look around.</p>
+</section>
+
+<div class="home">
+  <section id="work">
+    <h2>Things I've broken</h2>
+
+    <article class="piece demo paddles" data-src="{{ "home/" | relURL }}">
+      <div class="stage"></div>
+      <div class="words">
+        <h3><a href="{{ "blog/paddle-sim2sim/" | relURL }}">Same task, different physics engine</a></h3>
+        <p>I trained two policies to keep a ball bouncing, one on each engine. MuJoCo-Warp silently drops restitution, so the
+          orange one never met a ball that bounces back. <span class="live">Swap the contact physics under both.</span></p>
+        <div class="switch" role="group" aria-label="Contact physics">
+          <button type="button" data-contact="0" aria-pressed="true"><b>MuJoCo-Warp</b> lands dead</button>
+          <button type="button" data-contact="1" aria-pressed="false"><b>PhysX</b> rebounds</button>
+        </div>
+        <dl class="tally">
+          <div><dt class="lime">Trained on PhysX</dt><dd><output>0</output> dropped</dd></div>
+          <div><dt class="orange">Trained on MuJoCo-Warp</dt><dd><output>0</output> dropped</dd></div>
+        </dl>
+        <p class="controls"><span>Click a paddle to knock its ball.</span>
+          <button type="button" class="play">Pause</button></p>
+        <p class="tools"><span class="live">My trained networks, live on a small physics engine made for this page. It shows which
+          policy survives, not exact bounce counts.</span> In Isaac Lab on PhysX, 97.7% and 1.6% of 256 runs survived.</p>
+      </div>
+    </article>
+
+    <article class="piece flip">
+      <figure>
+        {{- with site.GetPage "/blog/force-dreaming" }}{{ with .Resources.Get "cup-held-vs-crushed.png" }}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy"
+          alt="A simulated gripper holding a cup gently, and the same cup crushed and shown in red">
+        {{- end }}{{ end }}
+        <figcaption>Held, and squeezed past its crush force.</figcaption>
+      </figure>
+      <div class="words">
+        <h3><a href="{{ "blog/force-dreaming/" | relURL }}">A cup that crushes if you squeeze it</a></h3>
+        <p>I built a springy cup from 16 spring-loaded pads, with its width, stiffness and crush force randomised, to see
+          if predicting force helps a policy grip gently. It didn't. A script that knew the cup's width but
+          felt nothing worked 98.5% of the time, so the task never needed touch.</p>
+        <p class="tools">MuJoCo, LeRobot, ACT, SO-101</p>
+      </div>
+    </article>
+
+    <article class="piece demo arm" data-src="{{ "home/" | relURL }}">
+      <div class="stage"></div>
+      <div class="words">
+        <h3>Learning to pick up by putting down</h3>
+        <p>This arm learned from 50 demos, all inside the outline. A script then had it put cubes down in new spots, and it
+          learned from those recordings played backwards.</p>
+        <div class="switch" role="group" aria-label="Which policy to watch">
+          <button type="button" data-arm="0" aria-pressed="false"><b>15%</b> demos only</button>
+          <button type="button" data-arm="1" aria-pressed="true"><b>91%</b> with put-downs</button>
+        </div>
+        <p class="status">Loading the arm…</p>
+        <p class="controls"><span>Click any mark on the table to try that cube.</span>
+          <button type="button" class="play">Pause</button>
+          <button type="button" class="next">Next cube</button></p>
+        <p class="tools">Recorded MuJoCo rollouts. Filled marks are successes. Percentages are for cubes up to 5 cm outside the
+          outline, 600 tests each over three training runs. MuJoCo, LeRobot, ACT, SO-101.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Where I've worked</h2>
+    <dl class="jobs">
+      <div>
+        <dt><img class="logo-light" src="{{ "home/logos/amazon-robotics.svg" | relURL }}" width="174" height="54" alt="" loading="lazy"><img class="logo-dark" src="{{ "home/logos/amazon-robotics-dark.svg" | relURL }}" width="174" height="54" alt="" loading="lazy">
+          Amazon Robotics <span>Software engineer, 2025 to 2026. Intern, 2024.</span></dt>
+        <dd>
+          <p>I worked on large-scale robot simulation tools built on NVIDIA Omniverse and OpenUSD.</p>
+          <ul>
+            <li>Built a Python and OpenUSD tool that sets up robots and their environments in simulation, replacing a manual process that took engineers 3+ hours.</li>
+            <li>Sped up navigation and motion-planning tests by simulating tracked-object sensor data in Unity and streaming it into a ROS 2 navigation stack.</li>
+            <li>Shipped 10+ station and sensor features for an Omniverse-based sensor simulation platform, converting the stations from CAD to USD.</li>
+            <li>Migrated a production simulation tool from Omniverse Kit to Isaac Sim, tracing bugs to their root cause with NVIDIA's engineers.</li>
+            <li>Built a distributed C++ telemetry service from scratch for the simulation stack, feeding Grafana dashboards.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt><img class="logo-g" src="{{ "home/logos/google.svg" | relURL }}" width="52" height="52" alt="" loading="lazy">
+          Google <span>Software engineer, 2026 to now</span></dt>
+        <dd>
+          <p>I work on machine learning that spots proxies: internet traffic that hides where it's really coming from.</p>
+          <ul>
+            <li>Co-developed the model that tells proxies apart from ordinary home and mobile connections.</li>
+            <li>Designed and own the C++ pipeline that runs it, built to classify about 300 million IP addresses every day.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt><img class="logo-seal" src="{{ "home/logos/northeastern-seal.png" | relURL }}" width="88" height="88" alt="" loading="lazy">
+          Northeastern University <span>BS Computer Science, AI, 2025</span></dt>
+        <dd><p>Magna cum laude. Built a ROS 2 robot that circles an object and reconstructs it in 3D with Gaussian splatting,
+          from fewer than 10 photos.</p></dd>
+      </div>
+    </dl>
+    <p class="toolbox">I work in Isaac Sim, Isaac Lab, Omniverse, OpenUSD, MuJoCo, Unity, ROS 2, PyTorch, LeRobot, Python and C++.</p>
+    <p class="credit">Northeastern seal: <a href="https://commons.wikimedia.org/wiki/File:NU_RGB_seal_R.png">NortheasternUniversityBrand</a>, resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </section>
+
+  <section id="writing">
+    <h2>Writing</h2>
+    <ul class="posts">
+      {{- range $blog.RegularPages.ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+        <p>{{ .Summary | plainify | htmlUnescape }}</p></li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Say hello</h2>
+    <p class="links">
+      <a href="mailto:anarainwork@gmail.com">anarainwork@gmail.com</a>
+      {{- range site.Params.socialIcons }}
+      <a href="{{ .url }}" rel="me noopener">{{ if eq .name "github" }}GitHub{{ else if eq .name "linkedin" }}LinkedIn{{ else }}{{ .name | title }}{{ end }}</a>
+      {{- end }}
+    </p>
+  </section>
+</div>
+
+{{- $js := resources.Get "js/home.js" | js.Build (dict "minify" true "format" "esm" "target" "es2022") | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
