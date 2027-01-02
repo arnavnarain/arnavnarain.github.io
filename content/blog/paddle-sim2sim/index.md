@@ -9,6 +9,8 @@ summary: "Training a PPO policy to bounce a ball in Isaac Lab, then swapping the
 
 {{< demo "paddles" "Try it live" >}}
 
+[Code on GitHub](https://github.com/arnavnarain/paddle-bounce)
+
 ## Motivation / Background
 
 I spent the last 1.5 years at Amazon Robotics on the team responsible for robotic simulation. As an SDE, I worked across the Omniverse stack, USD, and building simulated environments in software like Unity. Naturally when working in “Big Tech”, I worked on specific, small parts of the pipeline.
