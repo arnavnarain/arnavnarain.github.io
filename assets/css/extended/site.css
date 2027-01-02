@@ -154,6 +154,7 @@ body:has(.hero) .main { max-width: none; padding: 0; }
 .demo .words { padding: 36px 0; font-size: 16px; }
 .demo .tools { font-size: 14px; color: #a79cb8; }
 .arm .switch b { font-size: 30px; }
+#paddles { scroll-margin-top: 24px; }
 .demo.no-scene { display: block; padding: 0 36px; }
 @media (max-width: 860px) {
     .demo { padding: 0; }
@@ -173,6 +174,8 @@ body:has(.hero) .main { max-width: none; padding: 0; }
 .entry-footer { font-size: 14px; }
 .post-content { font-size: 17.5px; }
 .post-content a { color: var(--link); text-decoration-color: currentColor; box-shadow: none; text-underline-offset: 3px; }
+.post-content a.demo-link { display: inline-block; padding: 9px 16px; border-radius: 9px; background: var(--mat); color: var(--on-mat); font-size: 16px; font-weight: 600; text-decoration: none; }
+.post-content a.demo-link:hover { text-decoration: underline; text-decoration-color: var(--orange); }
 .footer { font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) { .stage canvas, .switch button { transition: none; } }
